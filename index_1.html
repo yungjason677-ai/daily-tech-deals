@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Tech Deals ⚡ Best Amazon Gadgets & Finds</title>
+<meta name="description" content="Hand-picked Amazon gadget deals, updated daily. Click through to shop today's discounts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0d12;
+    --bg-raised: #12161d;
+    --ink: #eef1f5;
+    --ink-dim: #8b93a3;
+    --volt: #f2e94e;
+    --volt-dim: #6b6530;
+    --cyan: #3fe1c5;
+    --line: #232833;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  /* background texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(ellipse at 20% -10%, rgba(242,233,78,0.08), transparent 45%),
+      radial-gradient(ellipse at 90% 10%, rgba(63,225,197,0.06), transparent 40%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* ---- ticker ---- */
+  .ticker{
+    background:var(--volt);
+    color:#0a0d12;
+    overflow:hidden;
+    white-space:nowrap;
+    border-bottom:1px solid #000;
+  }
+  .ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    animation:scroll-left 26s linear infinite;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.02em;
+    padding-top:9px;
+    padding-bottom:9px;
+  }
+  .ticker-track span{margin-right:48px;}
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+  }
+
+  /* ---- header ---- */
+  header{
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .brand-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .bolt{
+    width:36px; height:36px;
+    flex-shrink:0;
+  }
+  .brand-name{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+  }
+  h1{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(38px, 7vw, 68px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    max-width:760px;
+  }
+  h1 .accent{ color:var(--volt); }
+  .sub{
+    margin-top:20px;
+    max-width:520px;
+    font-size:18px;
+    line-height:1.55;
+    color:var(--ink-dim);
+  }
+  .cta-row{
+    margin-top:36px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--volt);
+    color:#0a0d12;
+    font-weight:700;
+    font-size:16px;
+    padding:16px 28px;
+    border-radius:2px;
+    border:none;
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow:4px 4px 0 var(--volt-dim);
+  }
+  .btn:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:6px 6px 0 var(--volt-dim);
+  }
+  .btn:active{
+    transform:translate(0,0);
+    box-shadow:2px 2px 0 var(--volt-dim);
+  }
+  .btn-ghost{
+    color:var(--ink-dim);
+    font-size:14px;
+    font-family:'JetBrains Mono', monospace;
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+  }
+  .btn-ghost:hover{color:var(--ink); border-color:var(--ink-dim);}
+
+  /* ---- categories ---- */
+  .section-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:18px;
+  }
+  .categories{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cat-card{
+    background:var(--bg-raised);
+    padding:28px 24px;
+    transition:background 0.15s ease;
+  }
+  .cat-card:hover{ background:#171c25; }
+  .cat-icon{ font-size:26px; margin-bottom:14px; display:block; }
+  .cat-title{
+    font-weight:600;
+    font-size:16px;
+    margin-bottom:6px;
+  }
+  .cat-desc{
+    font-size:14px;
+    color:var(--ink-dim);
+    line-height:1.5;
+  }
+
+  .deal-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .deal-card{
+    background:var(--bg-raised);
+    padding:28px 24px;
+    display:flex;
+    flex-direction:column;
+    transition:background 0.15s ease;
+  }
+  .deal-card:hover{ background:#171c25; }
+  .deal-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:12px;
+  }
+  .deal-title{
+    font-weight:600;
+    font-size:17px;
+    line-height:1.3;
+    margin-bottom:8px;
+  }
+  .deal-desc{
+    font-size:14px;
+    color:var(--ink-dim);
+    line-height:1.5;
+    margin-bottom:20px;
+    flex-grow:1;
+  }
+  .deal-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    font-weight:700;
+    color:var(--volt);
+    border-bottom:1px solid var(--volt-dim);
+    padding-bottom:2px;
+    align-self:flex-start;
+  }
+  .deal-btn:hover{ border-bottom-color:var(--volt); }
+
+  /* ---- how it works ---- */
+  .how{
+    padding:64px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:32px;
+    margin-top:24px;
+  }
+  @media(max-width:680px){ .steps{ grid-template-columns:1fr; } }
+  .step-num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--volt);
+    font-size:13px;
+    margin-bottom:10px;
+  }
+  .step-title{ font-weight:600; font-size:17px; margin-bottom:8px; }
+  .step-desc{ font-size:14px; color:var(--ink-dim); line-height:1.55; }
+
+  /* ---- main cta block ---- */
+  .cta-block{
+    padding:80px 0;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+  .cta-block h2{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(28px, 5vw, 44px);
+    line-height:1.1;
+    margin-bottom:16px;
+  }
+  .cta-block .sub{ margin:0 auto 32px; text-align:center; }
+  .cta-block .btn{ margin:0 auto; }
+
+  /* ---- pinterest strip ---- */
+  .social{
+    padding:40px 0;
+    text-align:center;
+  }
+  .social-label{
+    font-size:14px;
+    color:var(--ink-dim);
+    margin-bottom:12px;
+  }
+  .social a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:15px;
+    color:var(--cyan);
+    border-bottom:1px solid transparent;
+  }
+  .social a:hover{ border-bottom-color:var(--cyan); }
+
+  /* ---- footer ---- */
+  footer{
+    padding:36px 0 48px;
+    font-size:12px;
+    color:var(--ink-dim);
+    line-height:1.6;
+  }
+  footer .disclosure{
+    max-width:620px;
+  }
+  footer .copyright{
+    margin-top:18px;
+    color:#555c6b;
+  }
+</style>
+</head>
+<body>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>⚡ NEW DEALS ADDED DAILY</span>
+      <span>⚡ HAND-PICKED, NOT AUTO-GENERATED</span>
+      <span>⚡ UPDATED EVERY MORNING</span>
+      <span>⚡ TECH · SMART HOME · TRAVEL · DESK GEAR</span>
+      <span>⚡ NEW DEALS ADDED DAILY</span>
+      <span>⚡ HAND-PICKED, NOT AUTO-GENERATED</span>
+      <span>⚡ UPDATED EVERY MORNING</span>
+      <span>⚡ TECH · SMART HOME · TRAVEL · DESK GEAR</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <header>
+      <div class="brand-row">
+        <svg class="bolt" viewBox="0 0 24 24" fill="none">
+          <path d="M13 2L4 14H11L10 22L20 9H12.5L13 2Z" fill="#f2e94e" stroke="#f2e94e" stroke-width="1"/>
+        </svg>
+        <div class="brand-name">Daily Tech Deals</div>
+      </div>
+      <h1>Best Amazon <span class="accent">Gadgets</span> &amp; Finds,<br>picked fresh every day.</h1>
+      <p class="sub">No spam, no filler — just the gadgets, smart-home gear, and daily-use finds worth your cart space, updated every morning.</p>
+      <div class="cta-row">
+        <a href="https://www.amazon.com/shop/yungjason-20" target="_blank" rel="noopener sponsored" class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14H11L10 22L20 9H12.5L13 2Z" fill="#0a0d12"/></svg>
+          Shop Today's Deals
+        </a>
+        <a href="#pinterest" class="btn-ghost">→ follow on pinterest</a>
+      </div>
+    </header>
+
+    <section class="categories" id="deals">
+      <div class="section-label">// today's picks</div>
+      <div class="deal-grid">
+        <div class="deal-card">
+          <div class="deal-tag">Skincare</div>
+          <div class="deal-title">TATCHA The Dewy Skin Cream</div>
+          <div class="deal-desc">Rich plumping moisturizer with hyaluronic acid.</div>
+          <a href="https://www.amazon.com/Tatcha-Dewy-Skin-Cream-Hydrate/dp/B09QBB8ZL4?tag=yungjason-20" target="_blank" rel="noopener sponsored" class="deal-btn">Shop This Deal →</a>
+        </div>
+        <div class="deal-card">
+          <div class="deal-tag">Hair Care</div>
+          <div class="deal-title">Nutrafol Women's Balance</div>
+          <div class="deal-desc">Hair growth supplements, age 45+, 1-month bottle.</div>
+          <a href="https://www.amazon.com/Nutrafol-Supplements-Clinically-Dermatologist-Recommended/dp/B07QZ5CTTF?tag=yungjason-20" target="_blank" rel="noopener sponsored" class="deal-btn">Shop This Deal →</a>
+        </div>
+        <div class="deal-card">
+          <div class="deal-tag">Hair Care</div>
+          <div class="deal-title">Men's Rogaine 5% Foam</div>
+          <div class="deal-desc">Unscented minoxidil topical foam, 3-month supply.</div>
+          <a href="https://www.amazon.com/dp/B0012BNVE8?tag=yungjason-20" target="_blank" rel="noopener sponsored" class="deal-btn">Shop This Deal →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="section-label">// how this works</div>
+      <div class="steps">
+        <div>
+          <div class="step-num">01</div>
+          <div class="step-title">We scan daily</div>
+          <div class="step-desc">Every deal is checked for real discount, current stock, and decent reviews before it makes the list.</div>
+        </div>
+        <div>
+          <div class="step-num">02</div>
+          <div class="step-title">You browse on Pinterest</div>
+          <div class="step-desc">New pins go up as deals are found — save the ones you want to revisit.</div>
+        </div>
+        <div>
+          <div class="step-num">03</div>
+          <div class="step-title">Click through, shop safely</div>
+          <div class="step-desc">Every link goes straight to the product on Amazon — nothing hosted here, nothing to sign up for.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-block">
+      <h2>Click the links below to shop<br>current discounts. 👇</h2>
+      <a href="https://www.amazon.com/shop/yungjason-20" target="_blank" rel="noopener sponsored" class="btn">Get Today's Picks</a>
+    </section>
+
+    <section class="social" id="pinterest">
+      <div class="social-label">Follow for daily drops</div>
+      <a href="https://pinterest.com" target="_blank" rel="noopener">📌 Daily Tech Deals on Pinterest →</a>
+    </section>
+
+    <footer>
+      <p class="disclosure">As an Amazon Associate, I earn from qualifying purchases. Prices and availability are accurate as of the date posted and are subject to change. This page is for informational purposes and links out to Amazon.com for all purchases.</p>
+      <p class="copyright">© Daily Tech Deals — updated daily.</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
